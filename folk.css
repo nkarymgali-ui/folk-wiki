@@ -1,0 +1,583 @@
+:root {
+    --gold: #e0b04f;
+    --cream: #f3e9d7;
+    --card: rgba(32, 20, 12, 0.78);
+    --line: rgba(224, 176, 79, 0.35);
+    --red: #ff5b5b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+[id] {
+    scroll-margin-top: 90px;
+}
+
+body {
+    background-image: url("imgfolk/fon.png"); /* переименуй файл в fon.png */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #1c140e;
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--cream);
+}
+
+/* ---------- ШАПКА ---------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #262258;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 10px 40px;
+    font-size: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    animation: slideDown 0.7s ease both;
+}
+
+/* полоска прогресса чтения */
+.header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.aline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dd {
+    color: white;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 20px;
+}
+
+.logog {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.logog:hover {
+    transform: rotate(360deg);
+}
+
+.about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+}
+
+.about-link {
+    position: relative;
+    color: var(--red);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.about-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--red);
+    transition: width 0.4s ease;
+}
+
+.about-link:hover {
+    color: #ff3c3c;
+}
+
+.about-link:hover::after {
+    width: 100%;
+}
+
+/* ---------- РАСКЛАДКА ---------- */
+main {
+    padding: 30px 20px 50px;
+}
+
+.bol {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 30px;
+}
+
+.bol > * {
+    grid-column: 2;
+}
+
+.bol > .napravkenie {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: 90px;
+}
+
+/* <br> здесь использовались как отступы, теперь отступы делает CSS */
+.bol > br,
+.history > br,
+article > br,
+section > br {
+    display: none;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* ---------- ОБЩИЙ ВИД КАРТОЧЕК ---------- */
+.history,
+.napravkenie,
+article.instruments,
+section > div,
+article > section:last-child {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- ТЕКСТ ---------- */
+h1, h2, h3 {
+    font-weight: normal;
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 44px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* линия под главным заголовком */
+.history h1::after {
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 10px;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg, var(--red), var(--gold), transparent);
+    animation: line 1.2s 0.4s ease both;
+}
+
+/* заголовки-разделители */
+article > h1,
+section > h1 {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 30px;
+}
+
+article > h1::before,
+article > h1::after,
+section > h1::before,
+section > h1::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+article > h1::after,
+section > h1::after {
+    transform: scaleX(-1);
+}
+
+h2 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+h2::before {
+    content: "✦ ";
+    color: var(--red);
+    font-size: 0.7em;
+    vertical-align: middle;
+}
+
+.history h2 {
+    margin-top: 24px;
+}
+
+h3 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--cream);
+    margin-bottom: 12px;
+    overflow-wrap: break-word;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* буквица в первом абзаце */
+.history p:first-of-type::first-letter {
+    float: left;
+    font-size: 3.4em;
+    line-height: 0.85;
+    padding: 4px 10px 0 0;
+    color: var(--gold);
+    font-family: Impact, Haettenschweiler, sans-serif;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color 0.4s;
+}
+
+a:hover {
+    color: aqua;
+}
+
+a:focus-visible {
+    outline: 2px solid aqua;
+    outline-offset: 3px;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- МЕНЮ "НАПРАВЛЕНИЯ ФОЛКА" ---------- */
+.napravkenie {
+    padding: 22px;
+}
+
+.napravkenie a {
+    display: block;
+    padding: 10px 14px;
+    color: var(--cream);
+    border-left: 3px solid transparent;
+    border-radius: 0 8px 8px 0;
+    transition: padding 0.3s ease, background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.napravkenie a:hover {
+    padding-left: 24px;
+    color: var(--gold);
+    background: rgba(224, 176, 79, 0.12);
+    border-left-color: var(--red);
+}
+
+/* ---------- ИНСТРУМЕНТЫ (общий список) ---------- */
+article.instruments ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+article.instruments li {
+    padding: 12px 16px;
+    border-left: 3px solid var(--red);
+    background: rgba(224, 176, 79, 0.08);
+    border-radius: 0 10px 10px 0;
+    line-height: 1.5;
+    transition: transform 0.3s ease, background 0.3s;
+}
+
+article.instruments li:hover {
+    transform: translateX(6px);
+    background: rgba(224, 176, 79, 0.18);
+}
+
+/* ---------- КАРТОЧКИ ВИДОВ ФОЛКА ---------- */
+section > div {
+    --text-col: 1;
+    --photo-col: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 30px;
+    align-items: start;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* каждая вторая карточка зеркальная: картинка слева */
+section > div.slavic,
+section > div.dark,
+section > div.metal {
+    --text-col: 2;
+    --photo-col: 1;
+    grid-template-columns: 300px minmax(0, 1fr);
+}
+
+section > div > * {
+    grid-column: var(--text-col);
+}
+
+section > div:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 40px rgba(224, 176, 79, 0.25);
+}
+
+/* фото: в каждой карточке это первый div */
+section > div > div:first-of-type {
+    grid-column: var(--photo-col);
+    grid-row: 1 / 4;
+    align-self: stretch;
+    min-height: 240px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+}
+
+section > div > div:first-of-type img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.4) saturate(1.1);
+    transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+section > div:hover > div:first-of-type img {
+    transform: scale(1.08);
+    filter: none;
+}
+
+/* блок "Среди характерных инструментов" */
+section > div > div:nth-of-type(2) {
+    margin-top: 10px;
+}
+
+section > div h3 {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    opacity: 0.8;
+    margin: 8px 0;
+}
+
+/* инструменты в виде "таблеток" */
+section > div ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+section > div li a {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+section > div li a:hover {
+    background: var(--gold);
+    color: #1c140e;
+    transform: translateY(-3px);
+}
+
+/* ---------- АНИМАЦИИ ---------- */
+/* для появления используем translate, чтобы не мешать hover на transform */
+@keyframes slideDown {
+    from { translate: 0 -100%; opacity: 0; }
+    to   { translate: 0 0;     opacity: 1; }
+}
+
+@keyframes rise {
+    from { opacity: 0; translate: 0 50px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes line {
+    from { width: 0; }
+    to   { width: 180px; }
+}
+
+@keyframes progress {
+    to { transform: scaleX(1); }
+}
+
+.history,
+.napravkenie,
+article.instruments,
+section > div,
+article > section:last-child,
+article > h1 {
+    animation: rise 0.8s ease both;
+}
+
+/* современные браузеры: карточки появляются при скролле */
+@supports (animation-timeline: view()) {
+    .history,
+    .napravkenie,
+    article.instruments,
+    section > div,
+    article > section:last-child,
+    article > h1 {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 50%;
+    }
+
+    .header::after {
+        animation: progress linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- ПЛАНШЕТ ---------- */
+@media (max-width: 950px) {
+    .header {
+        padding: 10px 20px;
+    }
+
+    .bol {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .bol > .napravkenie {
+        position: static;
+    }
+
+    .napravkenie ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .napravkenie a {
+        border: 1px solid var(--gold);
+        border-radius: 999px;
+        padding: 6px 16px;
+    }
+
+    .napravkenie a:hover {
+        padding-left: 16px;
+        background: var(--gold);
+        color: #1c140e;
+    }
+}
+
+/* ---------- ТЕЛЕФОН ---------- */
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about {
+        justify-content: center;
+        gap: 10px 20px;
+    }
+
+    main {
+        padding: 15px 10px 40px;
+    }
+
+    .history,
+    .napravkenie,
+    article.instruments,
+    section > div,
+    article > section:last-child {
+        padding: 18px;
+    }
+
+    /* карточки в одну колонку: фото сверху */
+    section > div,
+    section > div.slavic,
+    section > div.dark,
+    section > div.metal {
+        --text-col: 1;
+        --photo-col: 1;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+    }
+
+    section > div > div:first-of-type {
+        grid-row: auto;
+        order: -1;
+        min-height: 200px;
+        margin-bottom: 16px;
+    }
+
+    section > div > div:first-of-type img {
+        min-height: 200px;
+    }
+
+    h1 { font-size: 32px; }
+    article > h1,
+    section > h1 { font-size: 22px; gap: 10px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 20px; }
+    p  { font-size: 16px; }
+}
